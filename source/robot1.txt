@@ -1,0 +1,1 @@
+300101|300101|249|0|0|NVIDIA|Jetson Orin Nano Super Developer Kit|https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/|ARM Cortex A78AE v8.2 64-bit 6-Core;1024 CUDA - 32 Tensor Core Ampere GPU;8GB LPDDR5;1GbE LAN

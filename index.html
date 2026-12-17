@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Compare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header>
+  <div class="bar">
+    <div class="brand"><strong>System Compare</strong><span id="store"></span></div>
+    <form id="search" role="search" autocomplete="off">
+      <label class="vh" for="q">Search</label>
+      <input id="q" type="search" enterkeyhint="search">
+      <button aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13 13l5 5M14.5 8.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </form>
+  </div>
+  <div class="menu">
+    <nav id="nav" aria-label="Product types"></nav>
+    <button class="help" data-act="help">Help</button>
+  </div>
+</header>
+
+<section class="band" id="needs-band" aria-label="What you need">
+  <form id="form" autocomplete="off">
+    <div class="row">
+      <div class="f use"><label for="job">I need it for</label><select id="job" name="job"></select></div>
+      <div class="f robot"><label for="task">I want to</label><select id="task" name="task"></select></div>
+      <div class="f ai"><label for="want">I want AI to</label><select id="want" name="want"></select></div>
+      <div class="f"><label for="budget">My budget</label><div class="money"><span>$</span><input id="budget" name="budget" type="number" min="0" step="100" inputmode="numeric" placeholder="No limit"></div></div>
+      <div class="f" id="game-field"><label for="game">Kind of gaming</label><select id="game" name="game"></select></div>
+      <div class="f ai"><label for="model">AI model</label><select id="model" name="model"></select></div>
+      <div class="f ai llm" id="custom-field"><label for="customB">Size, billions</label><input id="customB" name="customB" type="number" min="0.5" max="2000" step="0.5" inputmode="decimal"></div>
+    </div>
+  </form>
+</section>
+
+<div class="page">
+  <aside id="filters" aria-label="Filters">
+    <div class="fhead"><h2 id="filters-title" tabindex="-1">Filters</h2><button class="link" data-act="clear" id="clear-all">Clear all</button><button class="close" data-act="close-filters">Close</button></div>
+    <div class="fbody">
+      <div id="facets"></div>
+      <details id="ai-settings" class="ai llm" open>
+        <summary><span>AI settings</span></summary>
+        <div class="f"><label for="users">People using it at once</label><select id="users" name="users"></select></div>
+        <div class="f"><label for="pace">How I'll use it</label><select id="pace" name="pace"></select></div>
+        <div class="f"><label for="context">Chat and file length</label><select id="context" name="context"></select></div>
+        <div class="f"><label for="quality">Answer quality</label><select id="quality" name="quality"></select></div>
+        <div class="f"><label for="soft">My AI software</label><select id="soft" name="soft"></select></div>
+      </details>
+      <div id="facets-more"></div>
+    </div>
+    <div class="ffoot"><button class="btn" data-act="close-filters" id="show-results"></button></div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <section id="view-find">
+      <div class="intro"><h1 id="find-title"></h1><nav id="tabs"></nav></div>
+      <div id="find-note"></div>
+      <div class="status">
+        <div class="summary">
+          <p id="count" aria-live="polite"></p>
+          <button id="oos" type="button" role="switch"><i aria-hidden="true"></i><span><span class="long">Include </span>out of stock</span></button>
+        </div>
+        <div class="tools">
+          <button class="btn alt" id="open-filters" data-act="open-filters" aria-haspopup="dialog">Filters</button>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="match">Best match</option>
+            <option value="price">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="speed" id="sort-speed"></option>
+            <option value="ram">Most memory</option>
+            <option value="save">Biggest discount</option>
+          </select>
+          <select id="show" aria-label="Products per page"></select>
+          <div id="pager-top"></div>
+        </div>
+      </div>
+      <p id="checked"></p>
+      <div id="applied"></div>
+      <div id="results"></div>
+      <nav id="pager" aria-label="Pages of products"></nav>
+    </section>
+    <section id="view-compare" aria-label="Comparison" hidden></section>
+  </main>
+</div>
+
+<div id="tray" role="region" aria-label="Selected systems"></div>
+
+<footer>
+  <p>An independent project. Specs and prices come from each maker's own website, read on <span id="captured"></span>. Stock numbers are samples for a demo store. <span id="news"></span> Check the maker's page before buying.</p>
+  <details id="help">
+    <summary>How to use this tool</summary>
+    <ol>
+      <li>Pick a page at the top: Desktops, Laptops, Apple or AI computers. Or type a name, processor or SKU in the search box.</li>
+      <li>Choose what you need it for, and your budget if you have one.</li>
+      <li>Use the filters to narrow the list. Choose more than one to see more.</li>
+      <li>Select the box beside two to four products, then choose Compare.</li>
+    </ol>
+    <p>Keyboard: Tab moves between controls, Space selects a box, and the / key jumps to Search. The page works zoomed in up to 400%.</p>
+  </details>
+  <details id="ratings">
+    <summary>How the ratings work</summary>
+    <p>Best match lists the highest rating first, then items in stock, then the lowest price. Products over your budget drop down the list.</p>
+    <p>Ratings for everything except AI compare memory, processor, graphics and storage with general rules of thumb, not software vendor requirements. Business also looks for Windows Pro or macOS, because Windows Home lacks remote desktop hosting and central device management. Macs are rated one step higher for video editing because Apple chips have dedicated video hardware.</p>
+    <p>The kinds of gaming are general groups. Check the requirements of the games you play, because each one differs.</p>
+    <p>Gaming is rated for new games at 1080p until you pick a kind of gaming. Mini PC descriptions go by the processor's model number: T is a low-power desktop part, while H, HX and U are laptop parts.</p>
+    <p>"AI system" marks computers with the fast memory that larger AI models need: Apple Max and Ultra chips, NVIDIA Spark, AMD Ryzen AI Max, and graphics cards with 16 GB or more. The label doesn't change a rating, and every computer stays in the list.</p>
+    <p>Robotics ratings use NVIDIA's published requirements for Isaac Sim and GR00T, and Hugging Face's LeRobot guide. Those pages mostly cover graphics memory, so the processor, memory and storage figures for training are rules of thumb. Speed on a real robot depends on the robot and its software.</p>
+    <p>For AI, a model runs at full speed only if its file, its working memory and about 1 GB of overhead all fit in fast memory. On a PC, fast memory is the graphics card's own. On a Mac, an RTX Spark or a Ryzen AI Max, it is most of the shared system memory.</p>
+    <p>Speed is the amount of the model read for each word, divided by 65% of the rated memory bandwidth. If part of the model spills into system memory, that part is counted at system memory speed. Computers with no graphics card are rated cautiously, because their processor is often the limit. The method lands within the range of published tests for gpt-oss 120B on a DGX Spark (51 to 59 tokens a second) and gpt-oss 20B on an RTX 5090 (205). Expect other results to differ by 25% or more. It does not estimate the wait before the first word on long documents.</p>
+    <p>When more than one person uses it at once, each needs their own working memory and an equal share of the speed. This is cautious: software made for sharing can do better.</p>
+    <p>Pictures, video and speech are rated on memory, using the figures their makers publish. There is no speed estimate, because makers don't publish speeds that can be compared. Computers without NVIDIA graphics are rated one step lower for pictures and video, because that is what makers test on.</p>
+    <p>Screen, network and other details come from each product's listing. "Not listed" means the listing doesn't say, so check the product page. Each laptop graphics chip is rated at its usual specification; speed varies with the laptop's power and cooling.</p>
+    <p>Model sizes are published file sizes from Hugging Face.</p>
+  </details>
+</footer>
+<div id="toast" role="status"></div>
+<div id="say" class="vh" role="status"></div>
+<script src="chips.js?v=2"></script>
+<script src="catalog.js?v=2"></script>
+<script>document.write('<script src="stock.js?t=' + Date.now() + '"><\/script>')</script><!-- prices and stock: never from the browser's saved copy -->
+<script src="data.js?v=2"></script>
+<script src="engine.js?v=2"></script>
+<script src="filters.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
