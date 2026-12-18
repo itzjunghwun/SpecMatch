@@ -6,6 +6,22 @@ Built by [Daniel Seog](https://danieljseog.vercel.app), with the help of [Claude
 
 > **Demo data.** This is set up as a pretend store. Specs and prices come from each maker's own website, read on December 17, 2026, and every product links to its maker's page. **Stock numbers are made up.** Prices change, so check the maker's page before buying.
 
+| Finding a computer | Comparing side by side |
+|---|---|
+| ![The AI desktops page, with filters on the left and rated computers on the right](docs/list.png) | ![A comparison of three laptops with a recommendation](docs/compare.png) |
+
+## Contents
+
+- [Run it](#run-it)
+- [What it does](#what-it-does)
+- [How it's built](#how-its-built)
+- [Products and sources](#products-and-sources)
+- [Design decisions](#design-decisions)
+- [Accessibility](#accessibility)
+- [How the ratings work](#how-the-ratings-work)
+- [Research and sources](#research-and-sources)
+- [Limits](#limits)
+
 ## Run it
 
 You need [Node.js](https://nodejs.org). Nothing else to install.
@@ -82,7 +98,7 @@ The rule for every page: **the same thing is always in the same place, looks the
 
 | Problem | Fix |
 |---|---|
-| Search moved around: beside the budget on most pages, on a second row on AI pages, half width on phones, and missing from comparisons | One search box in the black header on every page, including comparisons. Same place, same size. |
+| Search moved around: beside the budget on most pages, on a second row on AI pages, half width on phones, and missing from comparisons | One search box in the header on every page, including comparisons. Same place, same size. |
 | Search only looked in the page you were on, and stopped there | If nothing matches, it links to the pages that do have a match, such as "Apple Desktops (9)" |
 | The menu had three styles: plain links, an outlined AI button, and a strip of tabs that pushed some pages down | One menu with one style. The Apple and AI choices (desktops, laptops, robotics) sit beside the page title, so nothing else moves. |
 | Nothing in the menu was marked on the comparison page | The current section is always marked |
@@ -113,7 +129,7 @@ The AI page had eight menus and up to four lines of text above the first compute
 
 ### Spacing
 
-Related things sit close together, and separate things have clear space between them. Every page uses the same values: about 6 to 12 pixels inside a group, 14 to 24 between groups, and 36 between the filters and the products (28 on smaller windows). This follows the grouping advice in the visual hierarchy article below.
+Related things sit close together, and separate things have clear space between them. Every page uses the same values: about 6 to 12 pixels inside a group, 14 to 24 between groups, and 36 between the filters and the products (28 on smaller windows). This follows the grouping advice in the visual hierarchy article under [Research and sources](#research-and-sources).
 
 ### The comparison table
 
@@ -150,15 +166,6 @@ Each color has one job. The palette is my own: a dark slate header and a deep bl
 - **White with an outline** is everything else, such as Filters, Copy link and Print. They were solid navy, which competed with the blue ones.
 - **Underlined text** is for small actions, such as Remove and Clear all.
 
-### Why it looks this way
-
-| Source | How | What I took from it |
-|---|---|---|
-| [W3C: consistent navigation](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html) | Read | Anything repeated across pages should stay in the same order. It helps people who remember where things are, zoom in, or use a screen reader. A search box in a fixed place is one of its examples. |
-| [Nielsen Norman Group: comparison tables](https://www.nngroup.com/articles/comparison-tables/) | Read | Products as columns, features as rows, labels on the left. Missing or uneven information is the biggest problem. Light column shading can help. Compare five at most, and let people remove items. |
-| [Nielsen Norman Group: visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Read | Use color, weight and size to show what matters, but sparingly. If everything stands out, nothing does. Use space to show what belongs together. |
-| [Nielsen Norman Group: 10 usability rules](https://www.nngroup.com/articles/ten-usability-heuristics/) | Read | Be consistent, and keep the design minimal. |
-
 ## Accessibility
 
 The goal is that anyone can use this, including people with low vision, people who use a keyboard or screen reader, and people who don't know computers well. I used the Web Content Accessibility Guidelines (WCAG) 2.2, the main international standard, and well-known usability rules.
@@ -169,7 +176,7 @@ The goal is that anyone can use this, including people with low vision, people w
 | Don't rely on color alone | Ratings, stock and "Refurbished" are always words as well as colors | [W3C: design tips](https://www.w3.org/WAI/tips/designing/) |
 | Make controls easy to spot and use labels | Product names are blue links, buttons look like buttons, every field has a visible label | [W3C: design tips](https://www.w3.org/WAI/tips/designing/) |
 | Make targets at least 24 by 24 pixels | Buttons, boxes and menus meet it. Links inside sentences are exempt | [W3C: target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
-| Keep the focused item visible | Bars that stay on screen no longer cover what a keyboard user has selected | [W3C: focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) |
+| Keep the focused item visible | Bars that stay on screen never cover what a keyboard user has selected | [W3C: focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) |
 | Work zoomed in to 400% without sideways scrolling | Fits a 320-pixel-wide screen | [W3C: reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) |
 | Fit any window size | The layout adapts to the space it has. Text and buttons don't overlap, get cut off or move out of place | [W3C: design tips](https://www.w3.org/WAI/tips/designing/) |
 | Size fields for what goes in them | The search box is long, and the menus share one width that fits most choices instead of stretching across the page | [GOV.UK: text input](https://design-system.service.gov.uk/components/text-input/) |
@@ -184,7 +191,7 @@ The goal is that anyone can use this, including people with low vision, people w
 | Offer help where people need it | Help in the menu, with four steps, and "How ratings work" beside the results | Same |
 | An on/off switch should act right away | The stock button updates the list at once | [Nielsen Norman Group: toggle switches](https://www.nngroup.com/articles/toggle-switch-guidelines/) |
 
-All of these pages were read directly. Text is also larger than before, and follows the text size set in the browser.
+All of these pages were read directly. Text follows the size set in the browser.
 
 **How it was checked:** during development, a script measured contrast, target size and labels, and moved keyboard focus through every control. For this version, every page and two comparisons were checked at six window widths from 320 to 1,920 pixels for sideways scrolling and cut-off text. It hasn't been tried on physical phones, with a screen reader, a standard accessibility testing tool, or by people with disabilities. So it is built to WCAG 2.2 practices, but it isn't certified as meeting them.
 
@@ -197,14 +204,27 @@ All of these pages were read directly. Text is also larger than before, and foll
 
 The comparison page gives one clear recommendation. In the table, the "Choose it if" row gives each computer a short list of reasons someone might pick it: price, availability, carrying it, a built-in screen, Mac or Windows, graphics, memory, storage, screen type, upgrades, or new versus refurbished. The rules:
 
-- Only facts from the listings. If a detail isn't listed, it isn't used.
+- Only facts from the product data. If a detail isn't listed, it isn't used.
 - Only differences big enough to notice, such as 1.5 times the memory.
 - At most four reasons each, most useful first.
 - If only one computer can do the job, it says so and skips the lists. If none can, the row is hidden.
 - If there's no clear advantage, it says that too.
 - With three or four products, one has to stand out from all the others to get a reason.
 
-The size limits are my own judgment. Battery life and weight aren't in the listings, so the page reminds people to check them for laptops.
+The size limits are my own judgment. Battery life and weight aren't in the product data, so the page reminds people to check them for laptops.
+
+## Research and sources
+
+"Read" means I read the page itself. "Search summary" means only a search engine's summary was read, so open the link and confirm before quoting it.
+
+### Design and usability
+
+| Source | How | What I took from it |
+|---|---|---|
+| [W3C: consistent navigation](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html) | Read | Anything repeated across pages should stay in the same order. It helps people who remember where things are, zoom in, or use a screen reader. A search box in a fixed place is one of its examples. |
+| [Nielsen Norman Group: comparison tables](https://www.nngroup.com/articles/comparison-tables/) | Read | Products as columns, features as rows, labels on the left. Missing or uneven information is the biggest problem. Light column shading can help. Compare five at most, and let people remove items. |
+| [Nielsen Norman Group: visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Read | Use color, weight and size to show what matters, but sparingly. If everything stands out, nothing does. Use space to show what belongs together. |
+| [Nielsen Norman Group: 10 usability rules](https://www.nngroup.com/articles/ten-usability-heuristics/) | Read | Be consistent, and keep the design minimal. |
 
 ### Where people look, and clear labels
 
@@ -217,7 +237,7 @@ The size limits are my own judgment. Battery life and weight aren't in the listi
 
 These are published studies of other websites. Nobody has measured clicks on this tool yet.
 
-### Layout and page numbers
+### Page numbers
 
 | Source | How | What I took from it |
 |---|---|---|
@@ -227,14 +247,14 @@ These are published studies of other websites. Nobody has measured clicks on thi
 | [VA design system: pagination](https://design.va.gov/components/pagination) | Search summary | Keep the row the same length on every page. |
 | [Carbon: data table](https://carbondesignsystem.com/components/data-table/style) | Search summary | Compact rows are a standard option for long lists. |
 
-### How to filter technology
+### Filters
 
 | Source | How | What I took from it |
 |---|---|---|
 | [Nielsen Norman Group: helpful filters](https://www.nngroup.com/articles/filter-categories-values/) | Read | Filters should be appropriate, predictable, free of jargon and in order of importance. |
 | [Baymard: filter design](https://baymard.com/learn/ecommerce-filter-ui) | Read | Let people pick several options, show a count beside each, keep filters visible on desktop, offer "clear" for each group and for everything, and have filters for specs like memory. |
 
-**Where I chose differently:** Baymard warns that 20 or more filter groups can overwhelm people and suggests collapsing the less important ones. The laptop pages have about 20. I kept them all open, because opening each one takes extra clicks, and put the most useful at the top. This is worth testing with real customers.
+**Where I chose differently:** Baymard warns that 20 or more filter groups can overwhelm people and suggests collapsing the less important ones. The laptop pages have about 20. I kept them all open, because opening each one takes extra clicks, and put the most useful at the top. This is worth testing with real users.
 
 ### Gaming
 
@@ -257,6 +277,8 @@ These are published studies of other websites. Nobody has measured clicks on thi
 | [Hugging Face: most downloaded picture models](https://huggingface.co/models?pipeline_tag=text-to-image&sort=downloads) | Read | Qwen-Image 2.1, Stable Diffusion XL and FLUX.2 are near the top. | Added picture models |
 
 Two limits: the ChatGPT and OpenRouter figures describe online AI, not computers running AI themselves, and I found no good survey of why people run AI at home. The order of the choices is my judgment.
+
+### Picture, video and speech models
 
 | Model | How | Maker's memory figure |
 |---|---|---|
@@ -284,27 +306,28 @@ These pages mostly cover graphics memory. The processor, memory and storage figu
 
 ### AI model sizes
 
-File sizes were read from each model's file list on Hugging Face, and memory use per word comes from each model's settings file there:
-[Phi-4 Mini](https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF),
-[Qwen3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF),
-[Gemma 4 E4B](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF),
-[Qwen3-VL 8B](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF),
-[Qwen3.5 9B](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF),
-[Gemma 4 12B](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF),
-[Mistral Small 3.2](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF),
-[Devstral Small 2](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF),
-[Qwen3 Coder 30B](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF),
-[Qwen3.5 122B](https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF),
-[Llama 3.1 8B](https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF),
-[gpt-oss 20B](https://huggingface.co/unsloth/gpt-oss-20b-GGUF),
-[Gemma 4 26B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF),
-[Qwen3.8 27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF),
-[Gemma 4 31B](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF),
-[Qwen4 35B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF),
-[Llama 3.3 70B](https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF),
-[Qwen3 Coder Next](https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF),
-[gpt-oss 120B](https://huggingface.co/unsloth/gpt-oss-120b-GGUF),
-[DeepSeek V4 Flash](https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF).
+File sizes were read from each model's file list on Hugging Face, and memory use per word comes from each model's settings file there.
+
+- [Phi-4 Mini](https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF)
+- [Qwen3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF)
+- [Gemma 4 E4B](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF)
+- [Qwen3-VL 8B](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF)
+- [Qwen3.5 9B](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)
+- [Gemma 4 12B](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF)
+- [Mistral Small 3.2](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
+- [Devstral Small 2](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF)
+- [Qwen3 Coder 30B](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
+- [Qwen3.5 122B](https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF)
+- [Llama 3.1 8B](https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF)
+- [gpt-oss 20B](https://huggingface.co/unsloth/gpt-oss-20b-GGUF)
+- [Gemma 4 26B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
+- [Qwen3.8 27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)
+- [Gemma 4 31B](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
+- [Qwen4 35B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+- [Llama 3.3 70B](https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF)
+- [Qwen3 Coder Next](https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF)
+- [gpt-oss 120B](https://huggingface.co/unsloth/gpt-oss-120b-GGUF)
+- [DeepSeek V4 Flash](https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF)
 
 ### AI speed
 
