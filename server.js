@@ -69,6 +69,6 @@ module.exports = { makeServer };
 if (require.main === module) {
   const { PORT = 4173, HOST = "127.0.0.1", STOCK_FEED_URL, STOCK_FEED_KEY, STOCK_EVERY } = process.env;
   const server = makeServer({ feed: STOCK_FEED_URL, key: STOCK_FEED_KEY, every: +STOCK_EVERY || 60 });
-  server.listen(+PORT, HOST, async () => { await server.source.check(); const s = server.source.get(); console.log(`System Compare: http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}\nStock from ${STOCK_FEED_URL ? "the feed" : "stock.csv"}, last updated ${s.checked ? new Date(s.checked).toLocaleString() : "never"}`); });
+  server.listen(+PORT, HOST, async () => { await server.source.check(); const s = server.source.get(); console.log(`SpecMatch: http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}\nStock from ${STOCK_FEED_URL ? "the feed" : "stock.csv"}, last updated ${s.checked ? new Date(s.checked).toLocaleString() : "never"}`); });
   for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { server.close(() => process.exit(0)); server.closeAllConnections(); });
 }

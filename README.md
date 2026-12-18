@@ -1,4 +1,4 @@
-# System Compare
+# SpecMatch
 
 A web app that helps people choose a computer by what they'll use it for and what they can spend. It rates each computer for that use, explains why in plain words, and compares up to four side by side. It covers everyday use, gaming, creative work, business, and running AI models on your own computer.
 

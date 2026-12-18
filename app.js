@@ -318,7 +318,7 @@
     S.view === "find" ? renderFind() : renderCompare();
     renderTray(); write(push); renderNav(); fitFilters();
     const at = document.querySelector("#nav [aria-current]") || $("nav").firstChild, bar = $("nav"); if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = at.offsetLeft - bar.offsetLeft - 60;
-    document.title = (S.view === "compare" ? "Comparison" : D.PAGES[S.page].name) + " - System Compare";
+    document.title = (S.view === "compare" ? "Comparison" : D.PAGES[S.page].name) + " - SpecMatch";
   }
 
   $("form").addEventListener("submit", e => e.preventDefault());
